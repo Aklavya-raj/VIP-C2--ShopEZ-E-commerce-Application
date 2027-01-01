@@ -1,6 +1,7 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useLayoutEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { CartProvider } from './context/CartContext';
 import Navbar from './component/Navbar';
 import Login from './component/Login';
 import Register from './component/Register';
@@ -25,10 +26,21 @@ const AdminRoute = ({ children }) => {
   return user && user.role === 'admin' ? children : <Navigate to="/" />;
 };
 
+// New pages open at the top; going back keeps the reader's place.
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  useLayoutEffect(() => {
+    if (type !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, type]);
+  return null;
+};
+
 function AppRoutes() {
   const { user } = useAuth();
   return (
     <>
+      <ScrollToTop />
       {user && <Navbar />}
       <Routes>
         <Route path="/login" element={!user ? <Login /> : <Navigate to="/" />} />
@@ -49,7 +61,9 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <AppRoutes />
+        <CartProvider>
+          <AppRoutes />
+        </CartProvider>
       </BrowserRouter>
     </AuthProvider>
   );
