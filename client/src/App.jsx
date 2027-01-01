@@ -12,17 +12,18 @@ import Checkout from './component/Checkout';
 import OrderHistory from './component/OrderHistory';
 import Profile from './component/Profile';
 import AdminDashboard from './component/AdminDashboard';
+import { Loading } from './component/ui';
 import './App.css';
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();
-  if (loading) return <div className="loading-screen"><div className="spinner"></div></div>;
+  if (loading) return <Loading>Loading ShopEZ</Loading>;
   return user ? children : <Navigate to="/login" />;
 };
 
 const AdminRoute = ({ children }) => {
   const { user, loading } = useAuth();
-  if (loading) return <div className="loading-screen"><div className="spinner"></div></div>;
+  if (loading) return <Loading>Loading ShopEZ</Loading>;
   return user && user.role === 'admin' ? children : <Navigate to="/" />;
 };
 

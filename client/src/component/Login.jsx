@@ -6,7 +6,7 @@ import api from '../utils/api';
 import AuthLayout from './AuthLayout';
 import { Field, PasswordField } from './ui';
 
-const GOOGLE_CLIENT_ID = '818489161513-cg8gf6dvk9j1kj923jitnkgk5nq3tmsm.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '818489161513-cg8gf6dvk9j1kj923jitnkgk5nq3tmsm.apps.googleusercontent.com';
 
 const Login = () => {
   const { login } = useAuth();
@@ -55,7 +55,7 @@ const Login = () => {
             useOneTap={false} theme="outline" size="large" text="continue_with" shape="pill" width="320" />
         </div>
         <p className="auth-alt">New here? <Link to="/register">Create an account</Link></p>
-        <p className="auth-demo">To try the demo, use admin@shopez.com with the password admin123.</p>
+        {import.meta.env.DEV && <p className="auth-demo">To try the demo, use admin@shopez.com with the password admin123.</p>}
       </AuthLayout>
     </GoogleOAuthProvider>
   );

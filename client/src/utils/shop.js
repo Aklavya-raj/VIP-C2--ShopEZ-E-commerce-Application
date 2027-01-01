@@ -13,21 +13,35 @@ export const categoryLabel = (c = '') => {
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 
-// Every category owns one flat colour, used for its belt, tiles and product page.
-const FIELDS = {
-  groceries: '#B5DF74',
-  'kitchen-accessories': '#8CCBF5',
-  beauty: '#FFA3BE',
-  skincare: '#FFA3BE',
-  fragrances: '#C9B6FA',
-  furniture: '#FFB08A',
-  'home-decoration': '#7EDCC6',
+// Every category owns a flat colour (field) and a strong partner (pop) for its shape.
+const COLORS = {
+  groceries: ['#B5DF74', '#2F9E44'],
+  'kitchen-accessories': ['#8CCBF5', '#2F6BFF'],
+  beauty: ['#FFA3BE', '#F0346E'],
+  skincare: ['#FFA3BE', '#F0346E'],
+  fragrances: ['#C9B6FA', '#7A4DF0'],
+  furniture: ['#FFB08A', '#F4511E'],
+  'home-decoration': ['#7EDCC6', '#0E9C86'],
 };
-export const fieldColor = (category) =>
-  !category ? '#FFC22E' : FIELDS[category.toLowerCase()] || '#B8C7F9';
+export const colors = (category) => {
+  const [field, pop] = !category ? ['#FFC22E', '#FF6B35'] : COLORS[category.toLowerCase()] || ['#B8C7F9', '#4560E6'];
+  return { '--field': field, '--pop': pop };
+};
 
 export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// The biggest discount that can actually be bought.
+export const biggestDeal = (products) => products
+  .filter((p) => p.countInStock > 0 && p.discountPercentage >= 1)
+  .reduce((best, p) => (!best || p.discountPercentage > best.discountPercentage ? p : best), null);
+
+// Deals products out one category at a time, so every aisle shows up early.
+export const interleave = (products) => {
+  const aisles = [...products.reduce((m, p) => m.set(p.category, [...(m.get(p.category) || []), p]), new Map()).values()];
+  const longest = Math.max(0, ...aisles.map((a) => a.length));
+  return Array.from({ length: longest }, (_, i) => aisles.map((a) => a[i])).flat().filter(Boolean);
+};
 
 // Product list, cached so returning to the store is instant.
 let cache = null;

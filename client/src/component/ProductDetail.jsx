@@ -1,49 +1,63 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import api from '../utils/api';
 import { useCart } from '../context/CartContext';
-import { cachedProduct, categoryLabel, fieldColor, flyToCart, rupees, salePrice } from '../utils/shop';
-import { Icon, Loading, Rating, RollingPrice, Stepper } from './ui';
+import { cachedProduct, categoryLabel, colors, flyToCart, rupees, salePrice } from '../utils/shop';
+import Shape from './Shape';
+import { Icon, LoadError, Loading, Photo, Price, Rating, RollingPrice, Stepper } from './ui';
 
 const ProductDetail = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const { add, qtyOf } = useCart();
   const photo = useRef();
+  const latest = useRef(id);
   const [product, setProduct] = useState(() => cachedProduct(id));
+  const [failed, setFailed] = useState(false);
   const [qty, setQty] = useState(1);
   const [adding, setAdding] = useState(false);
 
+  const load = useCallback(async () => {
+    latest.current = id;
+    setFailed(false);
+    try {
+      const { data } = await api.get(`/products/${id}`);
+      if (latest.current === id) setProduct(data);
+    } catch {
+      if (latest.current === id && !cachedProduct(id)) setFailed(true);
+    }
+  }, [id]);
+
   useEffect(() => {
-    let live = true;
     setProduct(cachedProduct(id));
     setQty(1);
-    api.get(`/products/${id}`)
-      .then(({ data }) => { if (live) setProduct(data); })
-      .catch(() => { if (live && !cachedProduct(id)) navigate('/', { replace: true }); });
-    return () => { live = false; };
-  }, [id, navigate]);
+    load();
+  }, [id, load]);
 
+  if (failed) return <main className="page"><LoadError what="This product" retry={load}><Link className="btn btn-quiet" to="/">Back to the store</Link></LoadError></main>;
   if (!product) return <Loading>Loading product</Loading>;
 
   const price = salePrice(product);
+  const saved = product.price - price;
+  const stock = product.countInStock;
   const inCart = qtyOf(product._id);
-  const left = product.countInStock - inCart;
+  const left = Math.max(0, stock - inCart);
+  const state = stock === 0 ? 'out' : left === 0 ? 'max' : 'open';
+  const amount = Math.min(qty, Math.max(1, left));
 
   const handleAdd = async () => {
     setAdding(true);
-    flyToCart(photo.current);
-    if (await add(product, qty)) setQty(1);
+    if (await add(product, amount)) { flyToCart(photo.current); setQty(1); }
     setAdding(false);
   };
 
   return (
-    <main className="product" style={{ '--field': fieldColor(product.category) }}>
-      <div className="product-stage">
+    <main className="product" style={colors(product.category)}>
+      <div className={`product-stage ${state === 'out' ? 'is-out' : ''}`}>
         <Link className="product-back" to={`/?category=${encodeURIComponent(product.category)}`}>
           <Icon name="back" size={18} />{categoryLabel(product.category)}
         </Link>
-        <img ref={photo} src={product.image} alt={product.name} />
+        <Shape key={id} name={product.category} className="stage-shape" />
+        <Photo ref={photo} src={product.image} alt={product.name} category={product.category} />
       </div>
 
       <div className="product-info">
@@ -52,27 +66,28 @@ const ProductDetail = () => {
           {product.brand && product.brand !== 'Generic' && <span>By {product.brand}</span>}
           <Rating value={product.rating} count={product.numReviews} />
         </div>
-        <p className="product-text">{product.description}</p>
 
-        <div className="product-price">
-          <strong className="num">{rupees(price)}</strong>
-          {price < product.price && <><s className="num">{rupees(product.price)}</s><span className="save">You save {rupees(product.price - price)}</span></>}
-        </div>
-
-        {product.countInStock === 0 ? <p className="stock-out">Sold out right now.</p> : (
-          <>
-            <div className="product-buy">
-              <Stepper value={qty} max={Math.max(1, left)} onChange={setQty} label={product.name} disabled={adding || left < 1} />
-              <button type="button" className="btn btn-lg" onClick={handleAdd} disabled={adding || left < 1}>
-                {left < 1 ? 'All in your cart' : <>Add to cart <RollingPrice value={price * qty} /></>}
+        <section className="buy" aria-label="Buy this product">
+          <div className="buy-price">
+            <Price size="is-large">{rupees(price)}</Price>
+            {saved > 0 && <p><s className="num"><span className="sr-only">Was </span>{rupees(product.price)}</s> <span className="save">You save {rupees(saved)}</span></p>}
+          </div>
+          <p className={`buy-stock is-${state}`}>
+            {state === 'out' ? 'Sold out' : stock < 10 ? `Only ${stock} left` : `${stock} in stock`}
+            {inCart > 0 && <Link to="/cart"><Icon name="check" size={16} />{inCart} in your cart</Link>}
+          </p>
+          {state !== 'out' && (
+            <div className="buy-actions">
+              {state === 'open' && <Stepper value={amount} max={left} onChange={setQty} label={product.name} disabled={adding} />}
+              <button type="button" className="btn btn-lg" onClick={handleAdd} disabled={adding || state === 'max'}>
+                {state === 'max' ? `All ${stock} are in your cart` : adding ? 'Adding…' : <>Add to cart <RollingPrice value={price * amount} /></>}
               </button>
             </div>
-            <p className="product-stock">
-              {product.countInStock < 10 ? `Only ${product.countInStock} left.` : 'In stock.'} Free delivery.
-              {inCart > 0 && <> <Link to="/cart">View {inCart} in cart</Link></>}
-            </p>
-          </>
-        )}
+          )}
+          {state !== 'out' && <p className="muted">Free delivery. Pay in cash when it arrives.</p>}
+        </section>
+
+        <p className="product-text">{product.description}</p>
       </div>
     </main>
   );

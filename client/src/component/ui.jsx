@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { rupees, prefersReducedMotion } from '../utils/shop';
+import Shape from './Shape';
 
 const PATHS = {
   store: 'M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0',
@@ -15,6 +16,7 @@ const PATHS = {
   back: 'M15 5l-7 7 7 7',
   pause: 'M9 6v12M15 6v12',
   play: 'M8 5l11 7-11 7V5Z',
+  next: 'M9 5l7 7-7 7',
 };
 export const Icon = ({ name, size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -23,12 +25,46 @@ export const Icon = ({ name, size = 20 }) => (
   </svg>
 );
 
-export const Logo = () => <span className="logo">Shop<span>EZ</span></span>;
+// The logo: an S made of the conveyor belt looped round its two rollers, and EZ on
+// a price ticket. public/favicon.svg uses the same S.
+const BELT = 'M47.01 18.02A17 17 0 1 0 32 43A17 17 0 1 1 16.99 67.98';
+export const Logo = () => (
+  <span className="logo" role="img" aria-label="ShopEZ">
+    <svg viewBox="6.5 .5 51 85" aria-hidden="true">
+      <path className="logo-belt" d={BELT} pathLength="100" />
+      <path className="logo-tread" d={BELT} pathLength="100" />
+      <circle cx="32" cy="26" r="5.5" /><circle cx="32" cy="60" r="5.5" />
+    </svg>
+    <span className="logo-word" aria-hidden="true">hop</span>
+    <span className="logo-ticket" aria-hidden="true"><span>EZ</span></span>
+  </span>
+);
+
+// A product photo that falls back to its category's shape when the image is missing.
+const PhotoImage = forwardRef(({ src, alt = '', category, ...props }, ref) => {
+  const [failed, setFailed] = useState(!src);
+  if (!failed) return <img ref={ref} src={src} alt={alt} onError={() => setFailed(true)} {...props} />;
+  return (
+    <span className="photo-missing" {...(alt ? { role: 'img', 'aria-label': `${alt} (no photo)` } : {})}>
+      <Shape name={category} /><span>No photo</span>
+    </span>
+  );
+});
+export const Photo = forwardRef((props, ref) => <PhotoImage key={props.src} ref={ref} {...props} />);
+
+// The marigold shelf ticket. Every selling price in the shop is printed on one.
+export const Price = ({ children, size = '' }) => <span className={`ticket-price num ${size}`}>{children}</span>;
+
+export const LoadError = ({ what, retry, children }) => (
+  <Empty title={`${what} didn’t load`} action={<><button type="button" className="btn" onClick={retry}>Try again</button>{children}</>}>
+    We couldn’t reach the server. Check your connection, then try again.
+  </Empty>
+);
 
 export const Rating = ({ value, count }) => (
   <span className="rating">
     <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="currentColor" d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600 12 2Z" />
+      <path fill="currentColor" d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6 12 2Z" />
     </svg>
     <span><span className="sr-only">Rated </span>{Number(value).toFixed(1)}<span className="sr-only"> out of 5</span></span>
     {count != null && <span className="muted">{count} reviews</span>}

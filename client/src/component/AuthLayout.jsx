@@ -1,22 +1,19 @@
-import React from 'react';
-import { fieldColor, useProducts } from '../utils/shop';
-import Belt from './Belt';
+import React, { useMemo } from 'react';
+import { interleave, useProducts } from '../utils/shop';
+import Belt, { useWindowProducts } from './Belt';
 import { Logo } from './ui';
 
 const AuthLayout = ({ title, children }) => {
   const { products } = useProducts();
-  // Spread the picks across the catalogue so the belt shows more than one aisle.
-  const step = Math.max(1, Math.floor(products.length / 15));
-  const picks = products.filter((_, i) => i % step === 0);
+  const candidates = useMemo(() => interleave(products).filter((p) => p.countInStock > 0 && p.image).slice(0, 12), [products]);
+  const picks = useWindowProducts(candidates);
   return (
     <main className="auth">
-      <div className="auth-stage" style={{ '--field': fieldColor('') }}>
+      <div className="auth-stage">
         <Logo />
-        <Belt products={picks} linked={false} />
+        {picks.length > 0 && <Belt products={picks} linked={false} />}
       </div>
-      <div className="auth-panel">
-        <div className="auth-form"><h1>{title}</h1>{children}</div>
-      </div>
+      <div className="auth-form"><h1>{title}</h1>{children}</div>
     </main>
   );
 };

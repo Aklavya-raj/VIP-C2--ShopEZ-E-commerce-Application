@@ -7,6 +7,10 @@ const CartContext = createContext();
 // A cart line can outlive its product; drop those rather than crash on them.
 const clean = (lines) => lines.filter((l) => l.product);
 
+const because = (err) => (err.response?.status === 401
+  ? 'Your sign-in has expired. Log out, then sign in again.'
+  : 'Check your connection and try again.');
+
 export const CartProvider = ({ children }) => {
   const { user } = useAuth();
   const [cart, setCart] = useState([]);
@@ -45,16 +49,29 @@ export const CartProvider = ({ children }) => {
       const { data } = await api.post('/cart', { productId, qty });
       setCart(clean(data));
       return true;
-    } catch {
-      notify('Your cart didn’t update. Check your connection and try again.', 'error');
+    } catch (err) {
+      notify(`Your cart didn’t update. ${because(err)}`, 'error');
       return false;
     }
   };
 
   const add = async (product, qty = 1) => {
-    const current = qtyOf(product._id);
+    // Totals are only safe to send once we know what the cart already holds.
+    let lines = cart;
+    if (status !== 'ready') {
+      try {
+        const { data } = await api.get('/cart');
+        lines = clean(data);
+        setCart(lines);
+        setStatus('ready');
+      } catch (err) {
+        notify(`${product.name} wasn’t added. ${because(err)}`, 'error');
+        return false;
+      }
+    }
+    const current = lines.find((l) => l.product._id === product._id)?.qty || 0;
     const next = Math.min(product.countInStock, current + qty);
-    if (next === current) {
+    if (next <= current) {
       notify(`All ${product.countInStock} in stock are already in your cart.`, 'error');
       return false;
     }
@@ -67,8 +84,10 @@ export const CartProvider = ({ children }) => {
     try {
       const { data } = await api.delete(`/cart/${productId}`);
       setCart(clean(data));
-    } catch {
-      notify('That item wasn’t removed. Check your connection and try again.', 'error');
+      return true;
+    } catch (err) {
+      notify(`That item wasn’t removed. ${because(err)}`, 'error');
+      return false;
     }
   };
 

@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
-import { categoryLabel, fieldColor, rupees, useProducts } from '../utils/shop';
-import { Empty, Icon, Loading } from './ui';
+import { categoryLabel, colors, rupees, useProducts } from '../utils/shop';
+import { Empty, Icon, LoadError, Loading, Photo } from './ui';
 
 const AdminDashboard = () => {
   const { products, status, retry } = useProducts();
   const [search, setSearch] = useState('');
 
   if (status === 'loading') return <Loading>Loading inventory</Loading>;
-  if (status === 'error') return (
-    <main className="page"><Empty title="Inventory didn’t load" action={<button type="button" className="btn" onClick={retry}>Try again</button>}>We couldn’t reach the server. Check your connection, then try again.</Empty></main>
-  );
+  if (status === 'error') return <main className="page"><LoadError what="Inventory" retry={retry} /></main>;
 
   const q = search.trim().toLowerCase();
   const shown = products.filter((p) => [p.name, p.category, p.brand].some((t) => t?.toLowerCase().includes(q)));
@@ -30,24 +28,29 @@ const AdminDashboard = () => {
         <span className="muted">Showing {shown.length} of {products.length}</span>
       </div>
       {shown.length === 0 ? <Empty title={`Nothing matches “${search}”`}>Try a product name, category or brand.</Empty> : (
-        <div className="table-wrap" tabIndex={0} role="region" aria-label="Inventory table">
+        <div className="table-wrap">
           <table>
-            <thead><tr><th>Product</th><th>Category</th><th>Brand</th><th className="right">Price</th><th className="right">Discount</th><th>Stock</th><th className="right">Rating</th></tr></thead>
+            <thead><tr><th scope="col">Product</th><th scope="col" className="wide">Category</th><th scope="col" className="wider">Brand</th><th scope="col" className="right">Price</th><th scope="col" className="right wide">Discount</th><th scope="col">Stock</th><th scope="col" className="right wider">Rating</th></tr></thead>
             <tbody>
               {shown.map((p) => (
-                <tr key={p._id} style={{ '--field': fieldColor(p.category) }}>
-                  <td><div className="cell-product"><span className="thumb thumb-sm"><img src={p.image} alt="" loading="lazy" /></span>{p.name}</div></td>
-                  <td>{categoryLabel(p.category)}</td>
-                  <td>{p.brand}</td>
-                  <td className="right num">{rupees(p.price)}</td>
-                  <td className="right num">{Math.round(p.discountPercentage)}%</td>
+                <tr key={p._id} style={colors(p.category)}>
+                  <th scope="row">
+                    <div className="cell-product">
+                      <span className="thumb thumb-sm"><Photo src={p.image} category={p.category} loading="lazy" /></span>
+                      <span>{p.name}<small>{categoryLabel(p.category)}, {p.brand}</small></span>
+                    </div>
+                  </th>
+                  <td className="wide">{categoryLabel(p.category)}</td>
+                  <td className="wider">{p.brand}</td>
+                  <td className="right num"><strong>{rupees(p.price)}</strong></td>
+                  <td className="right num wide">{p.discountPercentage >= 1 ? `${Math.round(p.discountPercentage)}%` : 'None'}</td>
                   <td>
                     <div className={`stock ${p.countInStock < 5 ? 'is-low' : ''}`}>
                       <span className="num">{p.countInStock}</span><i style={{ '--level': p.countInStock / most }} />
                       {p.countInStock < 5 && <em>{p.countInStock === 0 ? 'Sold out' : 'Low'}</em>}
                     </div>
                   </td>
-                  <td className="right num">{p.rating.toFixed(1)}</td>
+                  <td className="right num wider">{p.rating.toFixed(1)}</td>
                 </tr>
               ))}
             </tbody>

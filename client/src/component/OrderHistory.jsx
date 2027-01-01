@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import api from '../utils/api';
 import { rupees } from '../utils/shop';
-import { Empty, Loading } from './ui';
+import { ReceiptDue, ReceiptItems } from './Summary';
+import { Empty, LoadError, Loading } from './ui';
 
 // A parcel that drops, closes its flaps and gets taped.
 const Parcel = () => (
@@ -16,8 +17,36 @@ const Parcel = () => (
   </svg>
 );
 
+const reference = (id) => id.slice(-10).toUpperCase();
+
+const Order = ({ order, isNew }) => {
+  const { address, city, postalCode, country } = order.shippingAddress || {};
+  return (
+    <li className="receipt order">
+      <div className="order-head">
+        <div>
+          <h2>{new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</h2>
+          <p className="muted">Order {reference(order._id)}</p>
+        </div>
+        <div className="order-tags">
+          {isNew && <span className="status is-new">Just placed</span>}
+          <span className={`status ${order.isDelivered ? 'is-done' : ''}`}>{order.isDelivered ? 'Delivered' : 'Processing'}</span>
+        </div>
+      </div>
+      <ReceiptItems items={order.orderItems.map((item, i) => ({
+        key: i, image: item.image, qty: item.qty, price: item.price,
+        to: <Link to={`/product/${item.product}`}>{item.name}</Link>,
+      }))} />
+      <ReceiptDue label={order.isPaid || order.isDelivered ? 'Total' : 'Due on delivery, in cash'}>{rupees(order.totalPrice)}</ReceiptDue>
+      {address && <p className="order-to muted">{order.isDelivered ? 'Delivered to' : 'Delivering to'} {[address, city, postalCode, country].filter(Boolean).join(', ')}</p>}
+    </li>
+  );
+};
+
 const OrderHistory = () => {
   const { state } = useLocation();
+  const navigate = useNavigate();
+  const [placed] = useState(state?.placed); // the ID the server gave the order just placed
   const [orders, setOrders] = useState([]);
   const [status, setStatus] = useState('loading');
 
@@ -33,47 +62,28 @@ const OrderHistory = () => {
   }, []);
   useEffect(() => { load(); }, [load]);
 
+  // The browser keeps this page's state through a reload, so drop it once it's been read.
+  useEffect(() => {
+    if (state?.placed) navigate('/orders', { replace: true, state: null });
+  }, [state, navigate]);
+
   return (
     <main className="page page-narrow">
-      {state?.placed && (
+      {placed && (
         <div className="placed" role="status">
           <Parcel />
-          <div><h2>Order placed</h2><p>We’re packing it now. You’ll pay in cash when it arrives.</p></div>
+          <div><h2>Order placed</h2><p>Your reference is <strong className="num">{reference(placed)}</strong>. Have the cash ready when it arrives.</p></div>
         </div>
       )}
       <div className="page-head"><h1>Your orders</h1></div>
 
       {status === 'loading' ? <Loading>Loading your orders</Loading>
-        : status === 'error' ? (
-          <Empty title="Your orders didn’t load" action={<button type="button" className="btn" onClick={load}>Try again</button>}>We couldn’t reach the server. Check your connection, then try again.</Empty>
-        ) : orders.length === 0 ? (
-          <Empty title="No orders yet" action={<Link className="btn" to="/">Browse the store</Link>}>Anything you order will be listed here with its delivery status.</Empty>
-        ) : (
-          <ol className="orders">
-            {orders.map((order) => (
-              <li key={order._id} className="order">
-                <div className="order-head">
-                  <div>
-                    <h2>{new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</h2>
-                    <span className="muted">Order {order._id.slice(-10).toUpperCase()}</span>
-                  </div>
-                  <span className={`status ${order.isDelivered ? 'is-done' : ''}`}>{order.isDelivered ? 'Delivered' : 'Processing'}</span>
-                </div>
-                <ul>
-                  {order.orderItems.map((item, i) => (
-                    <li key={i} className="order-item">
-                      <Link to={`/product/${item.product}`} className="thumb thumb-sm" tabIndex={-1} aria-hidden="true"><img src={item.image} alt="" /></Link>
-                      <Link to={`/product/${item.product}`}>{item.name}</Link>
-                      <span className="muted num">{item.qty} × {rupees(item.price)}</span>
-                      <span className="num">{rupees(item.qty * item.price)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="order-total"><span>Total</span><strong className="num">{rupees(order.totalPrice)}</strong></p>
-              </li>
-            ))}
-          </ol>
-        )}
+        : status === 'error' ? <LoadError what="Your orders" retry={load} />
+          : orders.length === 0 ? (
+            <Empty title="No orders yet" action={<Link className="btn" to="/">Browse the store</Link>}>Each order you place is kept here as a receipt.</Empty>
+          ) : (
+            <ol className="orders">{orders.map((order) => <Order key={order._id} order={order} isNew={order._id === placed} />)}</ol>
+          )}
     </main>
   );
 };

@@ -1,9 +1,12 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
-import { categoryLabel, fieldColor, flyToCart, rupees, salePrice, useOpenProduct, useProducts } from '../utils/shop';
-import Belt from './Belt';
-import { Empty, Icon, Rating } from './ui';
+import React, { Fragment, useEffect, useMemo, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { biggestDeal, categoryLabel, colors, interleave, useProducts } from '../utils/shop';
+import Belt, { useWindowProducts } from './Belt';
+import Shape from './Shape';
+import { Feature, Footer, ProductTile } from './Showcase';
+import { Empty, Icon, LoadError } from './ui';
+
+const FEATURE_AFTER = 4; // tiles before the feature: leaves no gaps at 2, 3 or 4 columns
 
 // Letters stretch from condensed to wide, one after another.
 const StretchTitle = ({ text }) => {
@@ -11,56 +14,25 @@ const StretchTitle = ({ text }) => {
   return (
     <h1 className="stretch" aria-label={text}>
       {text.split(' ').map((word, w) => (
-        <span className="stretch-word" aria-hidden="true" key={w}>
-          {[...word].map((ch) => <span key={n} style={{ '--i': n++ }}>{ch}</span>)}
-        </span>
+        <Fragment key={w}>
+          <span className="stretch-word" aria-hidden="true">
+            {[...word].map((ch) => <span key={n} style={{ '--i': n++ }}>{ch}</span>)}
+          </span>{' '}
+        </Fragment>
       ))}
     </h1>
-  );
-};
-
-const ProductTile = ({ product }) => {
-  const { add, qtyOf } = useCart();
-  const open = useOpenProduct();
-  const photo = useRef();
-  const [busy, setBusy] = useState(false);
-  const inCart = qtyOf(product._id);
-  const price = salePrice(product);
-  const soldOut = product.countInStock === 0;
-
-  const handleAdd = async () => {
-    setBusy(true);
-    if (inCart < product.countInStock) flyToCart(photo.current);
-    await add(product);
-    setBusy(false);
-  };
-
-  return (
-    <li className="tile" style={{ '--field': fieldColor(product.category) }}>
-      <div className="tile-photo">
-        <Link to={`/product/${product._id}`} onClick={(e) => open(e, product._id)} tabIndex={-1} aria-hidden="true">
-          <img ref={photo} src={product.image} alt="" loading="lazy" />
-        </Link>
-        {product.discountPercentage >= 1 && <span className="tile-off">{Math.round(product.discountPercentage)}% off</span>}
-        <button type="button" className={`tile-add ${inCart ? 'has-items' : ''}`} onClick={handleAdd} disabled={soldOut || busy}
-          aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to cart${inCart ? `, ${inCart} in cart` : ''}`}>
-          {soldOut ? 'Sold out' : inCart ? <span key={inCart} className="pop">{inCart}</span> : <Icon name="plus" />}
-        </button>
-      </div>
-      <Link className="tile-name" to={`/product/${product._id}`}>{product.name}</Link>
-      <div className="tile-meta">
-        <span className="tile-price num">{rupees(price)}{price < product.price && <s>{rupees(product.price)}</s>}</span>
-        <Rating value={product.rating} />
-      </div>
-    </li>
   );
 };
 
 const Home = () => {
   const { products, status, retry } = useProducts();
   const [params, setParams] = useSearchParams();
+  const input = useRef();
+  const aisles = useRef();
   const category = params.get('category') || '';
   const search = params.get('q') || '';
+  const q = search.trim().toLowerCase();
+  const browsing = !category && !q; // the window is only dressed when nothing is filtered
 
   const setParam = (key, value) => setParams((prev) => {
     const next = new URLSearchParams(prev);
@@ -69,66 +41,85 @@ const Home = () => {
   }, { replace: true });
 
   const categories = useMemo(() => [...new Set(products.map((p) => p.category))], [products]);
+  const mixed = useMemo(() => interleave(products), [products]);
+  const deal = useMemo(() => biggestDeal(products), [products]);
+  const candidates = useMemo(
+    () => mixed.filter((p) => p.countInStock > 0 && p.image).slice(0, Math.max(6, categories.length * 2)), [mixed, categories]);
+  const windowProducts = useWindowProducts(candidates);
+  // With nothing fit to show, the window gives its space back to the catalog.
+  const dressed = browsing && status !== 'error' && (status === 'loading' || windowProducts.length > 0);
 
-  const inCategory = useMemo(
-    () => (category ? products.filter((p) => p.category === category) : products), [products, category]);
+  // On phones the aisles scroll sideways; keep the chosen one in view.
+  useEffect(() => {
+    const row = aisles.current;
+    const chosen = row.querySelector('[aria-pressed=true]');
+    if (chosen) row.scrollTo({ left: chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2, behavior: 'instant' });
+  }, [category, categories]);
 
-  // For the whole store, take turns between categories so the belt shows the range.
-  const beltProducts = useMemo(() => {
-    if (category) return inCategory;
-    const groups = categories.map((c) => products.filter((p) => p.category === c));
-    return groups.length ? Array.from({ length: 15 }, (_, i) => groups[i % groups.length][Math.floor(i / groups.length)]).filter(Boolean) : [];
-  }, [products, categories, category, inCategory]);
+  const shown = useMemo(() => {
+    if (browsing) return mixed;
+    return products.filter((p) => (!category || p.category === category)
+      && (!q || [p.name, p.category, categoryLabel(p.category), p.brand].some((t) => t?.toLowerCase().includes(q))));
+  }, [browsing, mixed, products, category, q]);
 
-  const q = search.trim().toLowerCase();
-  const shown = q
-    ? inCategory.filter((p) => [p.name, p.category, p.brand].some((t) => t?.toLowerCase().includes(q)))
-    : inCategory;
+  const tiles = browsing && deal ? shown.filter((p) => p._id !== deal._id) : shown;
+  const title = q ? `“${search.trim()}”${category ? ` in ${categoryLabel(category).toLowerCase()}` : ''}` : categoryLabel(category);
 
   return (
     <main>
-      <section className="hero" style={{ '--field': fieldColor(category) }}>
-        <div className="hero-copy">
-          <StretchTitle key={category} text={category ? categoryLabel(category) : 'Fill your basket'} />
-          <p>{category
-            ? `${inCategory.length} to choose from, delivered free.`
-            : 'Groceries, kitchen, beauty and home. Delivered free, pay when it arrives.'}</p>
-        </div>
-        <Belt key={`belt-${category}`} products={beltProducts} />
-      </section>
-
-      <section className="shop" aria-label="Products">
-        <div className="shop-bar">
-          <div className="chips" role="group" aria-label="Category">
+      <section className={`front ${dressed ? 'is-window' : browsing ? 'is-bare' : 'is-results'}`} style={colors(category)}>
+        <div className="front-copy">
+          {browsing ? <StretchTitle text="Fill your basket" /> : <h1>{title}</h1>}
+          <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); input.current.blur(); }}>
+            <Icon name="search" />
+            <input ref={input} type="search" enterKeyHint="search" aria-label="Search products" placeholder="Search products" value={search}
+              onChange={(e) => setParam('q', e.target.value)} />
+            {search && <button type="button" onClick={() => { setParam('q', ''); input.current.focus(); }} aria-label="Clear search"><Icon name="close" size={18} /></button>}
+          </form>
+          <div ref={aisles} className="aisles" role="group" aria-label="Aisles">
             {['', ...categories].map((c) => (
-              <button key={c} type="button" className="chip" aria-pressed={c === category}
-                style={{ '--field': fieldColor(c) }} onClick={() => setParam('category', c)}>
-                {c ? categoryLabel(c) : 'Everything'}
+              <button key={c} type="button" aria-pressed={c === category} style={colors(c)} onClick={() => setParam('category', c)}>
+                {c && <Shape name={c} />}{c ? categoryLabel(c) : 'All aisles'}
               </button>
             ))}
           </div>
-          <div className="search">
-            <Icon name="search" />
-            <input type="search" aria-label="Search products" placeholder="Search products" value={search}
-              onChange={(e) => setParam('q', e.target.value)} />
-          </div>
         </div>
+        {dressed && <Belt products={windowProducts} />}
+      </section>
 
-        {status === 'error' ? (
-          <Empty title="The store didn’t load" action={<button type="button" className="btn" onClick={retry}>Try again</button>}>
-            We couldn’t reach the server. Check your connection, then try again.
-          </Empty>
-        ) : status === 'loading' ? (
-          <ul className="grid" aria-label="Loading products">{Array.from({ length: 8 }, (_, i) => <li key={i} className="tile tile-blank"><div className="tile-photo" /></li>)}</ul>
-        ) : shown.length === 0 ? (
-          <Empty title={q ? `Nothing matches “${search}”` : 'No products here yet'}
-            action={<button type="button" className="btn" onClick={() => setParams({}, { replace: true })}>Show everything</button>}>
-            {category ? `You’re only looking in ${categoryLabel(category).toLowerCase()}. Try the whole store.` : 'Try a shorter word, or browse by category.'}
-          </Empty>
-        ) : (
-          <ul className="grid">{shown.map((p) => <ProductTile key={p._id} product={p} />)}</ul>
+      <section className="shop" aria-labelledby="shop-title">
+        {status === 'error' ? <LoadError what="The store" retry={retry} /> : (
+          <>
+            <div className="shop-head">
+              <h2 id="shop-title">{browsing ? 'All products' : 'Results'}</h2>
+              <span role="status">{status === 'ready' ? `${shown.length} ${shown.length === 1 ? 'product' : 'products'}` : 'Loading'}</span>
+            </div>
+            {status === 'loading' ? (
+              <ul className="grid" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <li key={i} className="tile tile-blank"><div className="tile-photo" /><i /><i /></li>)}</ul>
+            ) : shown.length === 0 ? (
+              <Empty title={q ? 'No matches' : 'This aisle is empty'} action={(
+                <>
+                  {q && category && <button type="button" className="btn" onClick={() => setParam('category', '')}>Search all aisles</button>}
+                  <button type="button" className={q && category ? 'btn btn-quiet' : 'btn'} onClick={() => setParams({}, { replace: true })}>Show all products</button>
+                </>
+              )}>
+                {q ? `We couldn’t find ${title}. Try a shorter word or a brand name.` : 'There’s nothing in this aisle right now.'}
+              </Empty>
+            ) : (
+              <ul className="grid">
+                {tiles.map((p, i) => (
+                  <Fragment key={p._id}>
+                    {browsing && deal && i === Math.min(FEATURE_AFTER, tiles.length - 1) && <Feature product={deal} />}
+                    <ProductTile product={p} />
+                  </Fragment>
+                ))}
+                {browsing && deal && tiles.length === 0 && <Feature product={deal} />}
+              </ul>
+            )}
+          </>
         )}
       </section>
+      <Footer categories={categories} />
     </main>
   );
 };
