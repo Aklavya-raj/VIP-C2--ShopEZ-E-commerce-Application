@@ -2,7 +2,6 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const User = require('./model/User');
 const Product = require('./model/Product');
-const bcrypt = require('bcryptjs');
 
 const seedData = async () => {
   try {
@@ -34,22 +33,19 @@ const seedData = async () => {
     console.log(`✅ ${formattedProducts.length} Products seeded!`);
 
     // Create Admin User
-    const salt = await bcrypt.genSalt(10);
-    const adminPassword = await bcrypt.hash('admin123', salt);
-    const demoPassword = await bcrypt.hash('demo123', salt);
-
+    // Plain passwords here: the User model hashes them when it saves.
     await User.create([
       {
         name: 'Admin User',
         email: 'admin@shopez.com',
-        password: adminPassword,
+        password: 'admin123',
         role: 'admin',
         cart: []
       },
       {
         name: 'Demo User',
         email: 'demo@shopez.com',
-        password: demoPassword,
+        password: 'demo123',
         role: 'user',
         cart: []
       }
