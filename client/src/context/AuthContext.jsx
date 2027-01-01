@@ -32,6 +32,12 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  const updateUser = (changes) => {
+    const updated = { ...user, ...changes };
+    localStorage.setItem('shopez_user', JSON.stringify(updated));
+    setUser(updated);
+  };
+
   const updateBalance = (newBalance) => {
     const updated = { ...user, balance: newBalance };
     localStorage.setItem('shopez_user', JSON.stringify(updated));
@@ -39,7 +45,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading, updateBalance }}>
+    <AuthContext.Provider value={{ user, login, register, logout, loading, updateUser, updateBalance }}>
       {children}
     </AuthContext.Provider>
   );
