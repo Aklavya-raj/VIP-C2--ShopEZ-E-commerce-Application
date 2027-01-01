@@ -13,7 +13,6 @@ import OrderHistory from './component/OrderHistory';
 import Profile from './component/Profile';
 import AdminDashboard from './component/AdminDashboard';
 import { Loading } from './component/ui';
-import './App.css';
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();

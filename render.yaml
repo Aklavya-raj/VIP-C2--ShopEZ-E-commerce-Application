@@ -1,6 +1,7 @@
 services:
   - type: web
     name: shopez-storefront
+    branch: bolder-graphics
     runtime: node
     plan: free
     buildCommand: npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev && VITE_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" npm run build --prefix client

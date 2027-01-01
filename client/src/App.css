@@ -1,1 +1,55 @@
 /* App.css - component-specific overrides */
+
+/* An ivory shopfront with a framed, illuminated display window. */
+.front.is-window, .front.is-bare {
+  background: #f4ebdf;
+  color: var(--ink);
+}
+.front-copy .stretch { max-width: 8.3ch; letter-spacing: -.065em; }
+.front-copy .stretch-word:last-child { color: #96351e; }
+.delivery-note { font-size: clamp(15px, 1.3vw, 19px); }
+.front-copy .search { width: 100%; max-width: 32rem; }
+.front-copy .search input { border: 1px solid #a79a96; border-radius: 8px; background: var(--card); }
+.browse-link { display: inline-flex; width: fit-content; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; text-decoration: none; }
+.browse-link span { display: grid; place-items: center; width: 30px; height: 30px; background: var(--ink); color: var(--ivory); border-radius: 50%; }
+.browse-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.front.is-window .front-copy :focus-visible { outline-color: var(--ink); }
+.front .window { border-radius: 24px 24px 10px 10px; box-shadow: 0 8px 22px rgb(47 27 40 / .12); }
+.front .window-light { background: radial-gradient(ellipse at 50% 90%, color-mix(in srgb, var(--field) 48%, #68254a), transparent 77%), #342539; }
+.front .window-shape { filter: none; opacity: .9; }
+.front .shelf-ticket { border-inline-start: 5px solid var(--field); }
+.shop { scroll-margin-top: var(--nav); }
+.shop > .aisles { padding-block: 12px; border-block: 1px solid var(--line); }
+.aisles button { border-radius: 24px; }
+.shop-head { flex-wrap: wrap; align-items: center; margin-block: 24px 16px; }
+.sort-control { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.sort-control select { max-width: 100%; min-height: 44px; padding: 0 8px; color: var(--ink); background: var(--card); border: 1px solid var(--edge); border-radius: 6px; font: inherit; }
+.tile { background: var(--card); padding: clamp(8px, 1vw, 16px); border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s, box-shadow .2s; }
+.tile:is(:hover, :focus-within) { border-color: var(--edge); box-shadow: 0 8px 22px rgb(47 27 40 / .08); }
+.tile-photo { border-radius: 10px; aspect-ratio: 1.15; }
+.tile-was { flex-wrap: wrap; }
+.tile-buy { flex-wrap: wrap; }
+.feature { border-radius: 16px; }
+.auth-form { margin-block: 24px; padding: clamp(20px, 3vw, 38px); background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+@media (min-width: 1001px) {
+  .front.is-window { padding: 28px var(--gutter) 32px; gap: clamp(20px, 4vw, 76px); min-height: 0; }
+  .front.is-window .front-copy { padding: 18px 0; gap: 16px; }
+  .front.is-window .window { --lead: clamp(200px, 18vw, 310px); --slot: clamp(165px, 15vw, 270px); --base: 138px; min-height: calc(var(--lead) + var(--base) + 32px); }
+}
+@media (max-width: 1000px) {
+  .front .window { margin: 0 var(--gutter); height: 380px; --lead: 215px; --base: 130px; }
+  .front.is-window { padding-bottom: 16px; }
+  .front-copy .stretch { max-width: none; }
+  .front .browse-link { display: none; }
+}
+@media (max-width: 720px) {
+  .front .window { height: 270px; --lead: 140px; --slot: 130px; --base: 110px; }
+  .front-copy { gap: 8px; }
+  .shop-head { gap: 8px; margin-block: 15px 12px; }
+  .sort-control { font-size: 13px; gap: 4px; }
+  .auth-form { width: calc(100% - 32px); }
+  .auth-stage .window { height: 195px; --lead: 105px; --base: 80px; }
+}
+@media (max-width: 720px) {
+  .sort-control > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
