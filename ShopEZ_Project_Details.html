@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEZ — Complete Project Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6C3CE1;
+      --primary-light: #8B5CF6;
+      --primary-dark: #4C1D95;
+      --accent: #06B6D4;
+      --accent-light: #22D3EE;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --bg: #FFFFFF;
+      --bg-alt: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text: #1E293B;
+      --text-secondary: #64748B;
+      --border: #E2E8F0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    @media print {
+      body { font-size: 11px; line-height: 1.5; }
+      .page-break { page-break-before: always; }
+      .no-print { display: none !important; }
+      .cover-page { min-height: 100vh; }
+      section { page-break-inside: avoid; }
+      table { page-break-inside: avoid; }
+    }
+
+    /* Cover Page */
+    .cover-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 25%, #4C1D95 50%, #6D28D9 75%, #7C3AED 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-page::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    .cover-page::after {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      left: -20%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(139, 92, 246, 0.15);
+    }
+
+    .cover-logo {
+      font-size: 72px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-logo span {
+      color: var(--accent-light);
+    }
+
+    .cover-subtitle {
+      font-size: 22px;
+      font-weight: 300;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 10px 28px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-meta {
+      position: relative;
+      z-index: 1;
+      opacity: 0.7;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .cover-divider {
+      width: 80px;
+      height: 3px;
+      background: var(--accent-light);
+      margin: 30px auto;
+      border-radius: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Content Area */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 48px 0 24px 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 28px 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 20px 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    p, li {
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px 0;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    thead th {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    tbody td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--bg-alt);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Code blocks */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--primary);
+    }
+
+    pre {
+      background: #1E293B;
+      color: #E2E8F0;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 16px 0 24px 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Info boxes */
+    .info-box {
+      background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+
+    .info-box.success {
+      background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+      border-left-color: var(--success);
+    }
+
+    .info-box.warning {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border-left-color: var(--warning);
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-card .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge-blue { background: #DBEAFE; color: #1E40AF; }
+    .badge-green { background: #D1FAE5; color: #065F46; }
+    .badge-purple { background: #EDE9FE; color: #5B21B6; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-cyan { background: #CFFAFE; color: #155E75; }
+
+    /* Architecture Diagram */
+    .arch-diagram {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .arch-layer {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .arch-box {
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 140px;
+      text-align: center;
+    }
+
+    .arch-box.frontend {
+      background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+    .arch-box.backend {
+      background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+      color: #065F46;
+      border: 1px solid #6EE7B7;
+    }
+    .arch-box.database {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+    .arch-box.external {
+      background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
+      color: #5B21B6;
+      border: 1px solid #C4B5FD;
+    }
+
+    .arch-arrow {
+      font-size: 20px;
+      color: var(--text-secondary);
+      margin: 8px 0;
+    }
+
+    .arch-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      margin: 20px 0 8px 0;
+    }
+
+    /* Folder tree */
+    .folder-tree {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 24px;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 16px 0;
+    }
+
+    .folder-tree .folder { color: #60A5FA; font-weight: 600; }
+    .folder-tree .file { color: #A7F3D0; }
+    .folder-tree .comment { color: #475569; font-style: italic; }
+
+    /* Feature cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card h5 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .feature-card p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* TOC */
+    .toc {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin: 30px 0;
+    }
+
+    .toc h3 {
+      font-size: 18px;
+      margin: 0 0 16px 0;
+      color: var(--primary-dark);
+    }
+
+    .toc ol {
+      padding-left: 20px;
+    }
+
+    .toc li {
+      padding: 4px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Print button */
+    .print-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(108, 60, 225, 0.4);
+      z-index: 100;
+      font-family: 'Inter', sans-serif;
+      transition: transform 0.2s;
+    }
+
+    .print-btn:hover { transform: translateY(-2px); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .security-list {
+      list-style: none;
+      padding: 0;
+    }
+    .security-list li {
+      padding: 6px 0 6px 24px;
+      position: relative;
+    }
+    .security-list li::before {
+      content: '🔐';
+      position: absolute;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRINT BUTTON -->
+  <button class="print-btn no-print" onclick="window.print()">📄 Save as PDF</button>
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <div class="cover-page">
+    <div class="cover-logo">Shop<span>EZ</span></div>
+    <p class="cover-subtitle">Premium E-Commerce Application</p>
+    <div class="cover-badge">Full Stack Development Project</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <p><strong>Architecture:</strong> MERN Stack (MongoDB · Express · React · Node.js)</p>
+      <p><strong>Project Type:</strong> Full-Stack Web Application</p>
+      <p><strong>Authentication:</strong> JWT + Google OAuth 2.0</p>
+      <p><strong>Database:</strong> MongoDB Atlas (Cloud)</p>
+    </div>
+  </div>
+
+  <!-- ==================== CONTENT ==================== -->
+  <div class="content">
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc">
+      <h3>📑 Table of Contents</h3>
+      <ol>
+        <li>Project Overview</li>
+        <li>Technology Stack — Frontend</li>
+        <li>Technology Stack — Backend</li>
+        <li>Technology Stack — Dev &amp; Build Tools</li>
+        <li>System Architecture</li>
+        <li>Folder Structure</li>
+        <li>Database Schema (MongoDB)</li>
+        <li>REST API Endpoints</li>
+        <li>Authentication &amp; Security Flow</li>
+        <li>Key Features by Page</li>
+        <li>Data Seeding</li>
+        <li>How to Run the Project</li>
+        <li>Environment Variables</li>
+        <li>Project Documentation Phases (SDLC)</li>
+        <li>Architecture Design Patterns</li>
+        <li>Project Summary Statistics</li>
+      </ol>
+    </div>
+
+    <!-- ========== 1. PROJECT OVERVIEW ========== -->
+    <div class="section-header">
+      <span class="section-number">1</span>
+      <span class="section-title">Project Overview</span>
+    </div>
+
+    <p><strong>ShopEZ</strong> is a premium full-stack e-commerce web application that enables users to browse products, manage shopping carts, place orders, and view order history. It includes a dedicated admin dashboard with analytics and order management capabilities.</p>
+
+    <table>
+      <thead><tr><th>Attribute</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Project Name</strong></td><td>ShopEZ</td></tr>
+        <tr><td><strong>Type</strong></td><td>Full-Stack E-Commerce Web Application</td></tr>
+        <tr><td><strong>Architecture</strong></td><td>MERN Stack — Monorepo (<code>client/</code> + <code>server/</code>)</td></tr>
+        <tr><td><strong>Currency</strong></td><td>INR (₹) — prices converted from USD × 80</td></tr>
+        <tr><td><strong>Authentication</strong></td><td>Email/Password + Google OAuth 2.0</td></tr>
+        <tr><td><strong>User Roles</strong></td><td><span class="badge badge-blue">User</span> (customer) &nbsp; <span class="badge badge-red">Admin</span> (dashboard access)</td></tr>
+        <tr><td><strong>Server Port</strong></td><td><code>5001</code></td></tr>
+        <tr><td><strong>Client Port</strong></td><td><code>5173</code></td></tr>
+        <tr><td><strong>Database</strong></td><td>MongoDB Atlas (Cloud-hosted NoSQL)</td></tr>
+        <tr><td><strong>API Style</strong></td><td>RESTful API</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">10</div>
+        <div class="stat-label">React Components</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">12</div>
+        <div class="stat-label">API Endpoints</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Database Models</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">60</div>
+        <div class="stat-label">Seeded Products</div>
+      </div>
+    </div>
+
+    <!-- ========== 2. TECH STACK - FRONTEND ========== -->
+    <div class="page-break"></div>
+    <div class="section-header">
+      <span class="section-number">2</span>
+      <span class="section-title">Technology Stack — Frontend</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Technology</th><th>Version</th><th>Why It's Used</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>React.js</strong></td>
+          <td><code>^18.2.0</code></td>
+          <td>Component-based UI library for building reusable, reactive user interfaces. React 18 brings concurrent rendering and automatic batching for better performance.</td>
+        </tr>
+        <tr>
+          <td><strong>Vite</strong></td>
+          <td><code>^5.0.8</code></td>
+          <td>Ultra-fast build tool and dev server. ~10–100× faster than Webpack thanks to native ES modules and esbuild-powered pre-bundling. Provides instant HMR (Hot Module Replacement).</td>
+        </tr>
+        <tr>
+          <td><strong>React Router DOM</strong></td>
+          <td><code>^6.20.1</code></td>
+          <td>Declarative client-side routing. Enables SPA navigation without full-page reloads. v6 brings nested routes, <code>&lt;Navigate&gt;</code> for redirects, and smaller bundle size.</td>
+        </tr>
+        <tr>
+          <td><strong>Axios</strong></td>
+          <td><code>^1.6.2</code></td>
+          <td>Promise-based HTTP client for making API requests. Supports interceptors (used to attach JWT tokens automatically), request/response transformation, and error handling.</td>
+        </tr>
+        <tr>
+          <td><strong>@react-oauth/google</strong></td>
+          <td><code>^0.13.5</code></td>
+          <td>Google Identity Services integration for React. Provides the Google Sign-In button and handles OAuth 2.0 credential flow securely on the frontend.</td>
+        </tr>
+        <tr>
+          <td><strong>Chart.js</strong></td>
+          <td><code>^4.4.1</code></td>
+          <td>Flexible and performant charting library for rendering analytics visualizations (bar, line, doughnut charts) in the Admin Dashboard.</td>
+        </tr>
+        <tr>
+          <td><strong>react-chartjs-2</strong></td>
+          <td><code>^5.2.0</code></td>
+          <td>React wrapper around Chart.js. Provides declarative chart components (<code>&lt;Bar&gt;</code>, <code>&lt;Doughnut&gt;</code>, etc.) that integrate naturally with React's state/props system.</td>
+        </tr>
+        <tr>
+          <td><strong>@vitejs/plugin-react</strong></td>
+          <td><code>^4.2.1</code> <span class="badge badge-amber">dev</span></td>
+          <td>Vite plugin that enables React Fast Refresh (HMR for React components) and JSX transformation during development.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ========== 3. TECH STACK - BACKEND ========== -->
+    <div class="section-header">
+      <span class="section-number">3</span>
+      <span class="section-title">Technology Stack — Backend</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Technology</th><th>Version</th><th>Why It's Used</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Node.js</strong></td>
+          <td>Runtime</td>
+          <td>JavaScript runtime for server-side logic. Event-driven, non-blocking I/O model ideal for handling concurrent API requests in e-commerce applications.</td>
+        </tr>
+        <tr>
+          <td><strong>Express.js</strong></td>
+          <td><code>^4.18.2</code></td>
+          <td>Minimal and flexible web framework for Node.js. Handles routing, middleware, and HTTP request/response processing. The industry standard for REST API development.</td>
+        </tr>
+        <tr>
+          <td><strong>MongoDB Atlas</strong></td>
+          <td>Cloud</td>
+          <td>NoSQL document database. Schema flexibility suits e-commerce with varying product attributes. Atlas provides managed cloud hosting with automatic scaling and backups.</td>
+        </tr>
+        <tr>
+          <td><strong>Mongoose</strong></td>
+          <td><code>^8.0.3</code></td>
+          <td>ODM (Object Data Modeling) library for MongoDB. Provides schema validation, middleware (pre-save hooks for password hashing), population (joins), and query helpers.</td>
+        </tr>
+        <tr>
+          <td><strong>jsonwebtoken (JWT)</strong></td>
+          <td><code>^9.0.2</code></td>
+          <td>Stateless authentication via signed tokens. Tokens are issued on login and verified on every protected request — no server-side session storage needed. Token expiry: <strong>7 days</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>bcryptjs</strong></td>
+          <td><code>^2.4.3</code></td>
+          <td>Password hashing library. Uses salt rounds (10) to create irreversible hashes. Ensures passwords are never stored in plain text. Pure JavaScript — no native C++ dependencies.</td>
+        </tr>
+        <tr>
+          <td><strong>google-auth-library</strong></td>
+          <td><code>^10.9.0</code></td>
+          <td>Official Google library for verifying OAuth 2.0 ID tokens on the server. Validates the Google credential, extracts user profile, and prevents token spoofing.</td>
+        </tr>
+        <tr>
+          <td><strong>cors</strong></td>
+          <td><code>^2.8.5</code></td>
+          <td>Enables Cross-Origin Resource Sharing. Allows the React frontend (<code>localhost:5173</code>) to communicate with the Express backend (<code>localhost:5001</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>dotenv</strong></td>
+          <td><code>^16.3.1</code></td>
+          <td>Loads environment variables from <code>.env</code> files into <code>process.env</code>. Keeps sensitive data (DB URI, JWT secret, Google Client ID) out of source code.</td>
+        </tr>
+        <tr>
+          <td><strong>nodemon</strong></td>
+          <td><code>^3.0.2</code> <span class="badge badge-amber">dev</span></td>
+          <td>Automatically restarts the Node.js server on file changes during development. Eliminates manual restart cycles.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ========== 4. DEV TOOLS ========== -->
+    <div class="section-header">
+      <span class="section-number">4</span>
+      <span class="section-title">Dev &amp; Build Tools</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Version</th><th>Why It's Used</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>concurrently</strong></td>
+          <td><code>^8.2.2</code></td>
+          <td>Runs both the client dev server and backend server simultaneously with a single <code>npm run dev</code> command from the project root.</td>
+        </tr>
+        <tr>
+          <td><strong>Vite Proxy</strong></td>
+          <td>Built-in</td>
+          <td>Configured in <code>vite.config.js</code> — Proxies <code>/api</code> requests from the frontend to <code>http://localhost:5001</code>, avoiding CORS issues and simulating a production-like setup.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ========== 5. ARCHITECTURE ========== -->
+    <div class="page-break"></div>
+    <div class="section-header">
+      <span class="section-number">5</span>
+      <span class="section-title">System Architecture</span>
+    </div>
+
+    <div class="arch-diagram">
+      <div class="arch-label">🖥️ Presentation Layer (Frontend)</div>
+      <div class="arch-layer">
+        <div class="arch-box frontend">React 18</div>
+        <div class="arch-box frontend">React Router v6</div>
+        <div class="arch-box frontend">AuthContext</div>
+        <div class="arch-box frontend">Chart.js</div>
+      </div>
+
+      <div class="arch-arrow">⬇ Axios HTTP + JWT Token ⬇</div>
+
+      <div class="arch-label">⚙️ Application Layer (Backend)</div>
+      <div class="arch-layer">
+        <div class="arch-box backend">Express Router</div>
+        <div class="arch-box backend">Auth Middleware</div>
+        <div class="arch-box backend">Controllers</div>
+      </div>
+
+      <div class="arch-arrow">⬇ Mongoose ODM ⬇</div>
+
+      <div class="arch-label">💾 Data Layer</div>
+      <div class="arch-layer">
+        <div class="arch-box database">MongoDB Atlas</div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <div class="arch-label">🔗 External Services</div>
+        <div class="arch-layer">
+          <div class="arch-box external">Google OAuth 2.0</div>
+          <div class="arch-box external">DummyJSON API (Seed)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>How the Architecture Works:</strong>
+      The React frontend (served by Vite on port 5173) makes API calls via Axios to the Express backend (port 5001). In development, Vite proxies <code>/api</code> requests. The backend validates JWT tokens via middleware, processes logic in controllers, and interacts with MongoDB Atlas through Mongoose models.
+    </div>
+
+    <!-- ========== 6. FOLDER STRUCTURE ========== -->
+    <div class="section-header">
+      <span class="section-number">6</span>
+      <span class="section-title">Folder Structure</span>
+    </div>
+
+    <div class="folder-tree">
+<span class="folder">SHOP-EZ/</span>
+├── <span class="file">package.json</span>              <span class="comment"># Root — concurrently runs client + server</span>
+├── <span class="folder">client/</span>                   <span class="comment"># 🖥️ FRONTEND</span>
+│   ├── <span class="file">.env</span>                    <span class="comment"># VITE_GOOGLE_CLIENT_ID</span>
+│   ├── <span class="file">index.html</span>              <span class="comment"># Entry HTML</span>
+│   ├── <span class="file">vite.config.js</span>          <span class="comment"># Vite config + API proxy</span>
+│   ├── <span class="file">package.json</span>            <span class="comment"># Frontend dependencies</span>
+│   └── <span class="folder">src/</span>
+│       ├── <span class="file">main.jsx</span>            <span class="comment"># React entry point</span>
+│       ├── <span class="file">App.jsx</span>             <span class="comment"># Routes + Auth guards</span>
+│       ├── <span class="file">App.css</span>             <span class="comment"># App-level styles</span>
+│       ├── <span class="file">index.css</span>           <span class="comment"># Global stylesheet (13 KB)</span>
+│       ├── <span class="folder">context/</span>
+│       │   └── <span class="file">AuthContext.jsx</span> <span class="comment"># Auth state management</span>
+│       ├── <span class="folder">utils/</span>
+│       │   └── <span class="file">api.js</span>          <span class="comment"># Axios instance + JWT interceptor</span>
+│       └── <span class="folder">component/</span>
+│           ├── <span class="file">Login.jsx</span>       <span class="comment"># Email/password + Google login</span>
+│           ├── <span class="file">Register.jsx</span>    <span class="comment"># User registration</span>
+│           ├── <span class="file">Navbar.jsx</span>      <span class="comment"># Navigation bar</span>
+│           ├── <span class="file">Home.jsx</span>        <span class="comment"># Product listing + search/filter</span>
+│           ├── <span class="file">ProductDetail.jsx</span> <span class="comment"># Single product view</span>
+│           ├── <span class="file">Cart.jsx</span>        <span class="comment"># Shopping cart</span>
+│           ├── <span class="file">Checkout.jsx</span>    <span class="comment"># Order placement + shipping</span>
+│           ├── <span class="file">OrderHistory.jsx</span> <span class="comment"># Past orders</span>
+│           ├── <span class="file">Profile.jsx</span>     <span class="comment"># User profile management</span>
+│           └── <span class="file">AdminDashboard.jsx</span> <span class="comment"># Admin analytics + orders</span>
+│
+├── <span class="folder">server/</span>                   <span class="comment"># ⚙️ BACKEND</span>
+│   ├── <span class="file">.env</span>                    <span class="comment"># PORT, MONGO_URI, JWT_SECRET, etc.</span>
+│   ├── <span class="file">server.js</span>               <span class="comment"># Express app entry point</span>
+│   ├── <span class="file">seed.js</span>                 <span class="comment"># Database seeder (60 products + 2 users)</span>
+│   ├── <span class="file">package.json</span>            <span class="comment"># Backend dependencies</span>
+│   ├── <span class="folder">config/</span>
+│   │   └── <span class="file">db.js</span>              <span class="comment"># MongoDB connection via Mongoose</span>
+│   ├── <span class="folder">model/</span>
+│   │   ├── <span class="file">User.js</span>            <span class="comment"># User schema (with embedded cart)</span>
+│   │   ├── <span class="file">Product.js</span>         <span class="comment"># Product schema</span>
+│   │   └── <span class="file">Order.js</span>           <span class="comment"># Order schema</span>
+│   ├── <span class="folder">middleware/</span>
+│   │   ├── <span class="file">auth.js</span>            <span class="comment"># JWT verification + admin check</span>
+│   │   └── <span class="file">admin.js</span>           <span class="comment"># Admin role guard</span>
+│   ├── <span class="folder">controller/</span>
+│   │   ├── <span class="file">authController.js</span>  <span class="comment"># Register, login, Google OAuth, profile</span>
+│   │   ├── <span class="file">productController.js</span> <span class="comment"># Get all / get by ID</span>
+│   │   ├── <span class="file">cartController.js</span>  <span class="comment"># Get, add, remove, clear cart</span>
+│   │   ├── <span class="file">orderController.js</span> <span class="comment"># Create order, get my orders</span>
+│   │   └── <span class="file">adminController.js</span> <span class="comment"># All orders, dashboard stats</span>
+│   └── <span class="folder">routes/</span>
+│       ├── <span class="file">authRoutes.js</span>      <span class="comment"># /api/auth/*</span>
+│       ├── <span class="file">productRoutes.js</span>   <span class="comment"># /api/products/*</span>
+│       ├── <span class="file">cartRoutes.js</span>      <span class="comment"># /api/cart/*</span>
+│       ├── <span class="file">orderRoutes.js</span>     <span class="comment"># /api/orders/*</span>
+│       └── <span class="file">adminRoutes.js</span>     <span class="comment"># /api/admin/*</span>
+│
+└── <span class="folder">Phase Wise Templates 2/</span>  <span class="comment"># 📄 PROJECT DOCUMENTATION (SDLC)</span>
+    ├── <span class="folder">Brainstorming &amp; Ideation Phase/</span>
+    ├── <span class="folder">Requirement Analysis/</span>
+    ├── <span class="folder">Project Planning Phase/</span>
+    ├── <span class="folder">Project Design Phase/</span>
+    └── <span class="folder">Project Development/</span>
+    </div>
+
+    <!-- ========== 7. DATABASE SCHEMA ========== -->
+    <div class="page-break"></div>
+    <div class="section-header">
+      <span class="section-number">7</span>
+      <span class="section-title">Database Schema (MongoDB)</span>
+    </div>
+
+    <h3>📦 Users Collection</h3>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Constraints / Details</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>String</td><td>Required, trimmed</td></tr>
+        <tr><td><code>email</code></td><td>String</td><td>Required, unique, lowercase</td></tr>
+        <tr><td><code>password</code></td><td>String</td><td>Min 6 chars, auto-hashed via bcrypt pre-save hook</td></tr>
+        <tr><td><code>googleId</code></td><td>String</td><td>For Google OAuth users (default: empty)</td></tr>
+        <tr><td><code>avatar</code></td><td>String</td><td>Google profile picture URL</td></tr>
+        <tr><td><code>role</code></td><td>Enum</td><td><code>user</code> | <code>admin</code> (default: <code>user</code>)</td></tr>
+        <tr><td><code>cart</code></td><td>Array</td><td>Embedded subdocs: <code>{ product: ObjectId → Product, qty: Number }</code></td></tr>
+        <tr><td><code>phone</code></td><td>String</td><td>Profile field (default: empty)</td></tr>
+        <tr><td><code>address</code></td><td>String</td><td>Shipping address</td></tr>
+        <tr><td><code>city</code></td><td>String</td><td>City</td></tr>
+        <tr><td><code>postalCode</code></td><td>String</td><td>ZIP / Postal code</td></tr>
+        <tr><td><code>country</code></td><td>String</td><td>Country</td></tr>
+        <tr><td><code>createdAt</code></td><td>Date</td><td>Auto-generated via timestamps</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <strong>Schema Design Decision — Embedded Cart:</strong>
+      The shopping cart is embedded directly inside the User document as a subdocument array. This avoids an extra collection and extra DB queries since the cart is always accessed with the user. Each cart item references a Product via ObjectId and includes a quantity.
+    </div>
+
+    <h3>🛍️ Products Collection</h3>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Constraints / Details</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>String</td><td>Required — Product title</td></tr>
+        <tr><td><code>description</code></td><td>String</td><td>Required — Product description</td></tr>
+        <tr><td><code>price</code></td><td>Number</td><td>Required — Price in INR</td></tr>
+        <tr><td><code>image</code></td><td>String</td><td>Required — Thumbnail URL</td></tr>
+        <tr><td><code>category</code></td><td>String</td><td>Required — Product category for filtering</td></tr>
+        <tr><td><code>brand</code></td><td>String</td><td>Required — Brand name</td></tr>
+        <tr><td><code>countInStock</code></td><td>Number</td><td>Required, default: 0 — Inventory count</td></tr>
+        <tr><td><code>discountPercentage</code></td><td>Number</td><td>Required, default: 0 — Discount applied</td></tr>
+        <tr><td><code>rating</code></td><td>Number</td><td>Required, default: 0 — Average rating</td></tr>
+        <tr><td><code>numReviews</code></td><td>Number</td><td>Required, default: 0 — Total reviews</td></tr>
+      </tbody>
+    </table>
+
+    <h3>📋 Orders Collection</h3>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Constraints / Details</th></tr></thead>
+      <tbody>
+        <tr><td><code>user</code></td><td>ObjectId → User</td><td>Required — Who placed the order</td></tr>
+        <tr><td><code>orderItems</code></td><td>Array</td><td><code>{ name, qty, image, price, product: ObjectId }</code></td></tr>
+        <tr><td><code>shippingAddress</code></td><td>Object</td><td><code>{ address, city, postalCode, country }</code> — all required</td></tr>
+        <tr><td><code>paymentMethod</code></td><td>String</td><td>Default: <code>Cash On Delivery</code></td></tr>
+        <tr><td><code>itemsPrice</code></td><td>Number</td><td>Subtotal of items</td></tr>
+        <tr><td><code>taxPrice</code></td><td>Number</td><td>Tax amount</td></tr>
+        <tr><td><code>shippingPrice</code></td><td>Number</td><td>Shipping cost</td></tr>
+        <tr><td><code>totalPrice</code></td><td>Number</td><td>Grand total</td></tr>
+        <tr><td><code>isPaid</code> / <code>paidAt</code></td><td>Boolean / Date</td><td>Payment status tracking</td></tr>
+        <tr><td><code>isDelivered</code> / <code>deliveredAt</code></td><td>Boolean / Date</td><td>Delivery status tracking</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ========== 8. API ENDPOINTS ========== -->
+    <div class="page-break"></div>
+    <div class="section-header">
+      <span class="section-number">8</span>
+      <span class="section-title">REST API Endpoints</span>
+    </div>
+
+    <h3>🔐 Authentication — <code>/api/auth</code></h3>
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-green">POST</span></td><td><code>/register</code></td><td>❌ Public</td><td>Register a new user account</td></tr>
+        <tr><td><span class="badge badge-green">POST</span></td><td><code>/login</code></td><td>❌ Public</td><td>Login with email and password</td></tr>
+        <tr><td><span class="badge badge-green">POST</span></td><td><code>/google</code></td><td>❌ Public</td><td>Google OAuth 2.0 login</td></tr>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/profile</code></td><td>🔒 JWT</td><td>Get current user's profile</td></tr>
+        <tr><td><span class="badge badge-purple">PUT</span></td><td><code>/profile</code></td><td>🔒 JWT</td><td>Update profile &amp; password</td></tr>
+      </tbody>
+    </table>
+
+    <h3>🛍️ Products — <code>/api/products</code></h3>
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/</code></td><td>❌ Public</td><td>Fetch all products</td></tr>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/:id</code></td><td>❌ Public</td><td>Fetch single product by ID</td></tr>
+      </tbody>
+    </table>
+
+    <h3>🛒 Cart — <code>/api/cart</code></h3>
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/</code></td><td>🔒 JWT</td><td>Get user's cart (populated with product data)</td></tr>
+        <tr><td><span class="badge badge-green">POST</span></td><td><code>/</code></td><td>🔒 JWT</td><td>Add or update an item in cart</td></tr>
+        <tr><td><span class="badge badge-red">DELETE</span></td><td><code>/:productId</code></td><td>🔒 JWT</td><td>Remove a specific item from cart</td></tr>
+        <tr><td><span class="badge badge-red">DELETE</span></td><td><code>/</code></td><td>🔒 JWT</td><td>Clear the entire cart</td></tr>
+      </tbody>
+    </table>
+
+    <h3>📦 Orders — <code>/api/orders</code></h3>
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-green">POST</span></td><td><code>/</code></td><td>🔒 JWT</td><td>Place a new order</td></tr>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/myorders</code></td><td>🔒 JWT</td><td>Get logged-in user's order history</td></tr>
+      </tbody>
+    </table>
+
+    <h3>👑 Admin — <code>/api/admin</code></h3>
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/orders</code></td><td>🔒 JWT + <span class="badge badge-red">Admin</span></td><td>Get all orders across all users</td></tr>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/stats</code></td><td>🔒 JWT + <span class="badge badge-red">Admin</span></td><td>Dashboard stats (users, products, orders, revenue)</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ========== 9. AUTH FLOW ========== -->
+    <div class="page-break"></div>
+    <div class="section-header">
+      <span class="section-number">9</span>
+      <span class="section-title">Authentication &amp; Security Flow</span>
+    </div>
+
+    <h3>Flow 1: Email/Password Authentication</h3>
+    <div class="info-box">
+      <strong>Registration &amp; Login Flow:</strong>
+      <ol>
+        <li>User submits credentials → React sends POST to <code>/api/auth/login</code> or <code>/api/auth/register</code></li>
+        <li>Server finds user in MongoDB, compares password using <code>bcrypt.compare()</code></li>
+        <li>On success, server generates a JWT token (signed with <code>JWT_SECRET</code>, expires in 7 days)</li>
+        <li>Server returns <code>{ _id, name, email, role, token }</code></li>
+        <li>React stores the response in <code>localStorage</code> as <code>shopez_user</code></li>
+        <li>All subsequent API calls attach the token via Axios interceptor: <code>Authorization: Bearer &lt;token&gt;</code></li>
+      </ol>
+    </div>
+
+    <h3>Flow 2: Google OAuth 2.0 Authentication</h3>
+    <div class="info-box">
+      <strong>Google Sign-In Flow:</strong>
+      <ol>
+        <li>User clicks "Sign in with Google" → Google Identity Services returns an ID token (credential)</li>
+        <li>React sends the credential to <code>POST /api/auth/google</code></li>
+        <li>Server verifies the ID token using <code>google-auth-library</code>'s <code>OAuth2Client.verifyIdToken()</code></li>
+        <li>Server extracts <code>{ name, email, picture, sub (googleId) }</code> from the verified payload</li>
+        <li>If the user doesn't exist, a new account is created automatically</li>
+        <li>Server returns user data + JWT token (same as email/password flow)</li>
+      </ol>
+    </div>
+
+    <h3>🔒 Security Features</h3>
+    <ul class="security-list">
+      <li>Passwords hashed with <strong>bcrypt</strong> (10 salt rounds) — never stored in plain text</li>
+      <li><strong>JWT tokens</strong> with 7-day expiry for stateless authentication</li>
+      <li>Google tokens verified <strong>server-side</strong> via <code>google-auth-library</code> — prevents client-side spoofing</li>
+      <li>Admin routes protected by <strong>double middleware</strong> (<code>protect</code> + <code>admin</code>)</li>
+      <li>CORS restricted to <code>http://localhost:5173</code> only</li>
+      <li><strong>Private &amp; Admin route guards</strong> on the frontend prevent unauthorized page access</li>
+      <li>Passwords excluded from API responses via Mongoose <code>.select('-password')</code></li>
+    </ul>
+
+    <!-- ========== 10. FEATURES ========== -->
+    <div class="page-break"></div>
+    <div class="section-header">
+      <span class="section-number">10</span>
+      <span class="section-title">Key Features by Page</span>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h5>🔑 Login Page</h5>
+        <p>Email/password form, Google OAuth button, form validation, automatic redirect if already logged in.</p>
+      </div>
+      <div class="feature-card">
+        <h5>📝 Register Page</h5>
+        <p>Name/email/password registration, duplicate email detection, auto-login after successful registration.</p>
+      </div>
+      <div class="feature-card">
+        <h5>🏠 Home Page</h5>
+        <p>Product grid display, search by name, filter by category, discount badges, star ratings, responsive layout.</p>
+      </div>
+      <div class="feature-card">
+        <h5>📄 Product Detail</h5>
+        <p>Full product info, image display, quantity selector, add-to-cart button, stock availability check.</p>
+      </div>
+      <div class="feature-card">
+        <h5>🛒 Cart Page</h5>
+        <p>Item list with images and prices, quantity adjustment, remove individual items, price summary, checkout navigation.</p>
+      </div>
+      <div class="feature-card">
+        <h5>💳 Checkout Page</h5>
+        <p>Shipping address form (pre-filled from profile), order summary, tax and shipping calculation, place order.</p>
+      </div>
+      <div class="feature-card">
+        <h5>📋 Order History</h5>
+        <p>List of past orders with items, dates, totals, payment status, and delivery status tracking.</p>
+      </div>
+      <div class="feature-card">
+        <h5>👤 Profile Page</h5>
+        <p>View and edit name, email, phone, address, city, postal code, country. Password change functionality.</p>
+      </div>
+      <div class="feature-card">
+        <h5>📊 Admin Dashboard</h5>
+        <p>Stats cards (users, products, orders, revenue), Chart.js visualizations (bar, doughnut), all orders list.</p>
+      </div>
+      <div class="feature-card">
+        <h5>🧭 Navbar</h5>
+        <p>Logo, navigation links, cart icon with badge count, user dropdown, admin link (role-based), logout button.</p>
+      </div>
+    </div>
+
+    <!-- ========== 11. SEED DATA ========== -->
+    <div class="section-header">
+      <span class="section-number">11</span>
+      <span class="section-title">Data Seeding</span>
+    </div>
+
+    <p>The <code>seed.js</code> script populates the database with sample data for development and testing:</p>
+
+    <div class="info-box success">
+      <strong>Seeding Process:</strong>
+      <ol>
+        <li>Connects to MongoDB Atlas</li>
+        <li>Clears all existing Products and Users</li>
+        <li>Fetches <strong>60 products</strong> from the <a href="https://dummyjson.com/products?limit=60">DummyJSON API</a></li>
+        <li>Converts USD prices to INR (price × 80)</li>
+        <li>Randomizes stock (1–50) and review counts (10–500)</li>
+        <li>Creates 2 default user accounts</li>
+      </ol>
+    </div>
+
+    <h3>Default User Accounts</h3>
+    <table>
+      <thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-red">Admin</span></td><td><code>admin@shopez.com</code></td><td><code>admin123</code></td></tr>
+        <tr><td><span class="badge badge-blue">User</span></td><td><code>demo@shopez.com</code></td><td><code>demo123</code></td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Run command:</strong> <code>npm run seed</code> (from project root)</p>
+
+    <!-- ========== 12. HOW TO RUN ========== -->
+    <div class="section-header">
+      <span class="section-number">12</span>
+      <span class="section-title">How to Run the Project</span>
+    </div>
+
+    <pre><code># 1. Install all dependencies (root + client + server)
+npm install
+npm run install-all
+
+# 2. Seed the database with products and users
+npm run seed
+
+# 3. Start both client and server simultaneously
+npm run dev</code></pre>
+
+    <table>
+      <thead><tr><th>Service</th><th>URL</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend (React)</td><td><code>http://localhost:5173</code></td></tr>
+        <tr><td>Backend API (Express)</td><td><code>http://localhost:5001</code></td></tr>
+        <tr><td>Health Check</td><td><code>http://localhost:5001/</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Available NPM Scripts (Root)</h3>
+    <table>
+      <thead><tr><th>Script</th><th>Command</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>npm run dev</code></td><td><code>concurrently "npm run server" "npm run client"</code></td><td>Start both servers</td></tr>
+        <tr><td><code>npm run server</code></td><td><code>npm run dev --prefix server</code></td><td>Start backend only (nodemon)</td></tr>
+        <tr><td><code>npm run client</code></td><td><code>npm run dev --prefix client</code></td><td>Start frontend only (Vite)</td></tr>
+        <tr><td><code>npm run seed</code></td><td><code>node server/seed.js</code></td><td>Seed database</td></tr>
+        <tr><td><code>npm run install-all</code></td><td><code>npm install --prefix server && ...</code></td><td>Install all deps</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ========== 13. ENV VARS ========== -->
+    <div class="section-header">
+      <span class="section-number">13</span>
+      <span class="section-title">Environment Variables</span>
+    </div>
+
+    <h3>Server (<code>server/.env</code>)</h3>
+    <table>
+      <thead><tr><th>Variable</th><th>Purpose</th><th>Example Value</th></tr></thead>
+      <tbody>
+        <tr><td><code>PORT</code></td><td>Express server port</td><td><code>5001</code></td></tr>
+        <tr><td><code>MONGO_URI</code></td><td>MongoDB Atlas connection string</td><td><code>mongodb+srv://...</code></td></tr>
+        <tr><td><code>JWT_SECRET</code></td><td>Secret key for signing JWT tokens</td><td><code>shopez_secret_key_2024</code></td></tr>
+        <tr><td><code>JWT_EXPIRE</code></td><td>Token expiry duration</td><td><code>7d</code></td></tr>
+        <tr><td><code>GOOGLE_CLIENT_ID</code></td><td>Google OAuth 2.0 client ID</td><td><code>818489...googleusercontent.com</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Client (<code>client/.env</code>)</h3>
+    <table>
+      <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>VITE_GOOGLE_CLIENT_ID</code></td><td>Same Google Client ID, exposed to frontend via Vite's <code>import.meta.env</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box warning">
+      <strong>⚠️ Important Note:</strong>
+      Vite only exposes environment variables prefixed with <code>VITE_</code> to the client-side code. This is a security feature to prevent accidental exposure of server secrets to the browser.
+    </div>
+
+    <!-- ========== 14. SDLC PHASES ========== -->
+    <div class="page-break"></div>
+    <div class="section-header">
+      <span class="section-number">14</span>
+      <span class="section-title">Project Documentation Phases (SDLC)</span>
+    </div>
+
+    <p>The project follows a structured Software Development Life Cycle with comprehensive documentation:</p>
+
+    <table>
+      <thead><tr><th>Phase</th><th>Documents Included</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Brainstorming &amp; Ideation</strong></td>
+          <td>
+            • Brainstorming — Idea Generation &amp; Prioritization Template<br>
+            • Define Problem Statements Template<br>
+            • Empathy Map Canvas
+          </td>
+        </tr>
+        <tr>
+          <td><strong>2. Requirement Analysis</strong></td>
+          <td>
+            • Data Flow Diagrams &amp; User Stories<br>
+            • Solution Requirements<br>
+            • Technology Stack Template
+          </td>
+        </tr>
+        <tr>
+          <td><strong>3. Project Planning</strong></td>
+          <td>
+            • Project Planning Template
+          </td>
+        </tr>
+        <tr>
+          <td><strong>4. Project Design</strong></td>
+          <td>
+            • Problem-Solution Fit Template<br>
+            • Proposed Solution<br>
+            • Solution Architecture
+          </td>
+        </tr>
+        <tr>
+          <td><strong>5. Project Development</strong></td>
+          <td>
+            • User Acceptance Testing (FSD)
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Additionally, a comprehensive <strong>Full Stack Development Documentation</strong> PDF (~1 MB) is included at the project root.</p>
+
+    <!-- ========== 15. DESIGN PATTERNS ========== -->
+    <div class="section-header">
+      <span class="section-number">15</span>
+      <span class="section-title">Architecture Design Patterns</span>
+    </div>
+
+    <table>
+      <thead><tr><th>Pattern</th><th>Where Used</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>MVC</strong><br>(Model-View-Controller)</td>
+          <td>Server-side</td>
+          <td>Separates data models, business logic (controllers), and routing for clean maintainability. Each concern has its own directory.</td>
+        </tr>
+        <tr>
+          <td><strong>Context API</strong><br>(State Management)</td>
+          <td>Client-side</td>
+          <td>Centralized authentication state management without Redux overhead. Lightweight and appropriate for this scale of application.</td>
+        </tr>
+        <tr>
+          <td><strong>Embedded Documents</strong></td>
+          <td>Cart in User model</td>
+          <td>Cart is user-specific and frequently accessed together with user data — avoids extra DB queries and separate collections.</td>
+        </tr>
+        <tr>
+          <td><strong>API Interceptors</strong></td>
+          <td>Axios instance</td>
+          <td>Automatically attaches JWT token to every outgoing request — DRY (Don't Repeat Yourself) auth header management.</td>
+        </tr>
+        <tr>
+          <td><strong>Protected Routes</strong><br>(Route Guards)</td>
+          <td>React Router</td>
+          <td><code>PrivateRoute</code> and <code>AdminRoute</code> HOCs guard pages based on authentication state and user role.</td>
+        </tr>
+        <tr>
+          <td><strong>Proxy Pattern</strong></td>
+          <td>Vite dev server</td>
+          <td>Frontend proxies <code>/api</code> calls to the backend — clean URL paths, no CORS issues during development.</td>
+        </tr>
+        <tr>
+          <td><strong>Middleware Chain</strong></td>
+          <td>Express.js</td>
+          <td>Request flows through CORS → JSON parser → Router → Auth middleware → Controller. Each layer has a single responsibility.</td>
+        </tr>
+        <tr>
+          <td><strong>Pre-save Hooks</strong></td>
+          <td>Mongoose schema</td>
+          <td>Password is automatically hashed before saving to the database — ensures consistency and eliminates manual hashing in every controller.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ========== 16. SUMMARY ========== -->
+    <div class="page-break"></div>
+    <div class="section-header">
+      <span class="section-number">16</span>
+      <span class="section-title">Project Summary Statistics</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">10</div>
+        <div class="stat-label">React Components</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3</div>
+        <div class="stat-label">MongoDB Models</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">12</div>
+        <div class="stat-label">API Endpoints</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Route Files</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Controllers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">2</div>
+        <div class="stat-label">Middleware</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">15</div>
+        <div class="stat-label">Dependencies</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">2</div>
+        <div class="stat-label">Auth Methods</div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Category</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Frontend Components</strong></td><td>Login, Register, Navbar, Home, ProductDetail, Cart, Checkout, OrderHistory, Profile, AdminDashboard</td></tr>
+        <tr><td><strong>Database Models</strong></td><td>User (with embedded Cart), Product, Order</td></tr>
+        <tr><td><strong>Auth Methods</strong></td><td>Email/Password (bcrypt + JWT) and Google OAuth 2.0</td></tr>
+        <tr><td><strong>Server Dependencies</strong></td><td>express, mongoose, jsonwebtoken, bcryptjs, cors, dotenv, google-auth-library, nodemon</td></tr>
+        <tr><td><strong>Client Dependencies</strong></td><td>react, react-dom, react-router-dom, axios, @react-oauth/google, chart.js, react-chartjs-2, vite</td></tr>
+        <tr><td><strong>Seeded Data</strong></td><td>60 products from DummyJSON API + 2 users (admin + demo)</td></tr>
+        <tr><td><strong>SDLC Phases Documented</strong></td><td>Brainstorming, Requirement Analysis, Planning, Design, Development</td></tr>
+      </tbody>
+    </table>
+
+    <div style="text-align: center; padding: 50px 0 30px; color: var(--text-secondary); font-size: 13px;">
+      <div style="font-size: 28px; font-weight: 900; letter-spacing: -1px; margin-bottom: 6px; color: var(--primary);">Shop<span style="color: var(--accent);">EZ</span></div>
+      <p>Premium E-Commerce Application — Full Stack Development Project</p>
+      <p style="margin-top: 4px; font-size: 12px;">MERN Stack · MongoDB · Express · React · Node.js</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
